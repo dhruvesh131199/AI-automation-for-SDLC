@@ -1,0 +1,218 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    DevAug 360 - QUICK REFERENCE CARD                         ║
+║                   AI-Assisted Development Platform                           ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ QUICK START (5 STEPS)                                                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+1️⃣  INSTALL OLLAMA
+   → Download: https://ollama.ai/download
+   → Install for your OS
+   → Run: ollama pull codellama:13b-instruct-q5_K_M
+
+2️⃣  INSTALL DEPENDENCIES
+   → Run: pip install -r requirements.txt
+
+3️⃣  CONFIGURE ENVIRONMENT
+   → Copy: .env.example → .env
+   → Edit .env and set:
+     OLLAMA_HOST_URL=http://localhost:11434
+     OLLAMA_MODEL=codellama:13b-instruct-q5_K_M
+     TARGET_REPO_PATH=C:\your\csharp\project
+
+4️⃣  INDEX YOUR REPOSITORY
+   → Run: python -m scripts.index_repository
+
+5️⃣  START THE APP
+   → Run: streamlit run ui/streamlit_app.py
+   → Open: http://localhost:8501
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ USEFUL COMMANDS                                                               │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+# Test Ollama connection
+python scripts/test_ollama.py
+
+# Index a repository
+python -m scripts.index_repository --repo-path C:\your\project
+
+# Run the UI
+streamlit run ui/streamlit_app.py
+
+# Run tests
+pytest tests/ -v
+
+# Check Ollama models
+ollama list
+
+# Start Ollama service (if not running)
+ollama serve
+
+# Build Docker image
+docker build -t devaug360:latest .
+
+# Run in Docker
+docker run -p 8501:8501 --env-file .env devaug360:latest
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ IMPORTANT FILES                                                               │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+📖 DOCUMENTATION:
+   SETUP_INSTRUCTIONS.txt      - Detailed setup guide
+   IMPLEMENTATION_APPROACH.txt - Architecture & design
+   IMPLEMENTATION_SUMMARY.txt  - What's implemented & next steps
+   README.md                   - Project overview
+
+🔧 CONFIGURATION:
+   .env.example               - Environment variables template
+   requirements.txt           - Python dependencies
+   Dockerfile                 - Container definition
+
+💻 CORE CODE:
+   llm_wrapper.py            - LLM client (Ollama)
+   rag_index.py              - Hybrid RAG (ChromaDB + Neo4j)
+   orchestrator.py           - Workflow controller
+   qa_adapter.py             - QA & testing
+   ui/streamlit_app.py       - Main UI
+
+🔌 INTEGRATIONS:
+   integrations/jira_client.py    - JIRA API
+   integrations/github_client.py  - GitHub API
+
+🛠️ UTILITIES:
+   scripts/index_repository.py    - Index codebase
+   scripts/test_ollama.py         - Test LLM connection
+   indexing/code_chunker.py       - AST-based chunking
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ ENVIRONMENT VARIABLES (REQUIRED)                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+MUST SET (in .env):
+  OLLAMA_HOST_URL=http://localhost:11434
+  OLLAMA_MODEL=codellama:13b-instruct-q5_K_M
+  TARGET_REPO_PATH=C:\path\to\your\csharp\project
+
+OPTIONAL (for integrations):
+  JIRA_API_TOKEN=your_token
+  JIRA_SERVER_URL=https://yourcompany.atlassian.net
+  JIRA_EMAIL=your-email@company.com
+  
+  GITHUB_PAT=your_github_token
+  GITHUB_REPO_OWNER=your-username
+  GITHUB_REPO_NAME=your-repo
+
+  NEO4J_URI=bolt://localhost:7687
+  NEO4J_USER=neo4j
+  NEO4J_PASSWORD=your_password
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ WORKFLOW STEPS (5 HITL GATES)                                                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+1. 📝 DISTILL INTENT
+   → Enter natural language description
+   → AI breaks down into technical tasks
+   → ✅ APPROVE TASK LIST
+
+2. 🔍 CONTEXT RETRIEVAL
+   → AI searches codebase (RAG)
+   → Shows relevant files
+   → ✅ SELECT CONTEXT FILES
+
+3. 📋 FILE-CENTRIC PLANNING
+   → AI creates execution plan
+   → Shows which files to modify
+   → ✅ APPROVE PLAN
+
+4. 💻 CODE GENERATION
+   → AI generates code changes
+   → Shows diffs
+   → ✅ REVIEW & APPROVE CODE
+
+5. 🧪 QA WORKFLOW
+   → Static analysis
+   → Automated tests (Docker)
+   → Coverage report
+   → ✅ APPROVE QA RESULTS
+
+6. 🚀 GITOPS
+   → Create branch
+   → Commit & push
+   → Create Pull Request
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TROUBLESHOOTING                                                               │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+❌ "Could not connect to Ollama"
+   → Check: ollama list
+   → Restart: ollama serve
+   → Verify OLLAMA_HOST_URL in .env
+
+❌ "ModuleNotFoundError"
+   → Run: pip install -r requirements.txt
+   → Check virtual environment is activated
+
+❌ "Model not found"
+   → Run: ollama pull codellama:13b-instruct-q5_K_M
+
+❌ "Empty RAG results"
+   → Run: python -m scripts.index_repository
+   → Check TARGET_REPO_PATH is correct
+
+❌ "JIRA connection failed"
+   → Verify JIRA_API_TOKEN in .env
+   → Check JIRA_SERVER_URL format
+
+❌ "GitHub PR creation failed"
+   → Verify GITHUB_PAT has repo scope
+   → Check GITHUB_REPO_OWNER and GITHUB_REPO_NAME
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ SYSTEM REQUIREMENTS                                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+💻 MINIMUM:
+   - OS: Windows 10, macOS, or Linux
+   - RAM: 16GB (for LLM)
+   - Disk: 20GB free (model + dependencies)
+   - Python: 3.9 or higher
+   - Docker: Optional (for QA testing)
+
+🚀 RECOMMENDED:
+   - RAM: 32GB
+   - GPU: Optional (speeds up LLM)
+   - SSD: For faster indexing
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ LINKS & RESOURCES                                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Ollama:        https://ollama.ai/
+ChromaDB:      https://www.trychroma.com/
+Streamlit:     https://streamlit.io/
+Neo4j:         https://neo4j.com/
+JIRA API:      https://developer.atlassian.com/cloud/jira/platform/
+GitHub API:    https://docs.github.com/en/rest
+
+Sample Project (eShopOnWeb):
+https://github.com/NimblePros/eShopOnWeb
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ GETTING HELP                                                                  │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+1. Read SETUP_INSTRUCTIONS.txt (detailed setup)
+2. Read IMPLEMENTATION_APPROACH.txt (architecture)
+3. Read IMPLEMENTATION_SUMMARY.txt (status & next steps)
+4. Check troubleshooting section above
+5. Review error messages in terminal
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║  ✨ Built with ❤️ for Developer Augmentation - Not Replacement ✨            ║
+╚══════════════════════════════════════════════════════════════════════════════╝

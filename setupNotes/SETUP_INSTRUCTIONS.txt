@@ -1,0 +1,380 @@
+================================================================================
+    CGI DEVAUG 360 - SETUP INSTRUCTIONS
+================================================================================
+
+This document provides step-by-step instructions to set up and run the 
+AI-Assisted Development Platform (DevAug 360) on your local machine.
+
+================================================================================
+    PREREQUISITES
+================================================================================
+
+1. OPERATING SYSTEM
+   - Windows 10/11, macOS, or Linux
+   - 16GB+ RAM recommended for running local LLM
+
+2. SOFTWARE REQUIREMENTS
+   - Docker Desktop (latest version)
+     Download: https://www.docker.com/products/docker-desktop
+   
+   - Python 3.9 or higher
+     Download: https://www.python.org/downloads/
+   
+   - Git
+     Download: https://git-scm.com/downloads
+   
+   - Visual Studio Code (recommended)
+     Download: https://code.visualstudio.com/
+
+================================================================================
+    STEP 1: INSTALL OLLAMA AND DOWNLOAD THE MODEL
+================================================================================
+
+WHAT IS OLLAMA?
+Ollama is a local LLM runtime that allows you to run large language models
+on your machine without requiring cloud API keys.
+
+1.1 INSTALL OLLAMA
+
+   Windows:
+   - Download from: https://ollama.ai/download/windows
+   - Run the installer (OllamaSetup.exe)
+   - Follow the installation wizard
+
+   macOS:
+   - Download from: https://ollama.ai/download/mac
+   - Open the .dmg file and drag Ollama to Applications
+   - Or use Homebrew: brew install ollama
+
+   Linux:
+   - Run: curl -fsSL https://ollama.ai/install.sh | sh
+
+1.2 VERIFY OLLAMA INSTALLATION
+
+   Open a terminal/command prompt and run:
+   
+   ollama --version
+   
+   Expected output: ollama version x.x.x
+
+1.3 DOWNLOAD THE CODELLAMA MODEL
+
+   The project uses: codellama:13b-instruct-q5_K_M
+   
+   This is a 13 billion parameter model optimized for code generation.
+   Size: ~8GB download
+   
+   To download, run:
+   
+   ollama pull codellama:13b-instruct-q5_K_M
+   
+   This may take 10-30 minutes depending on your internet connection.
+
+1.4 VERIFY MODEL INSTALLATION
+
+   List installed models:
+   
+   ollama list
+   
+   You should see: codellama:13b-instruct-q5_K_M
+
+1.5 START OLLAMA SERVICE
+
+   Windows/macOS:
+   - Ollama runs as  a background service automatically
+   - Default API endpoint: http://localhost:11434
+   
+   Linux:
+   - Run: ollama serve
+   
+   To test the service:
+   
+   curl http://localhost:11434/api/generate -d '{
+     "model": "codellama:13b-instruct-q5_K_M",
+     "prompt": "Write a hello world in Python",
+     "stream": false
+   }'
+
+================================================================================
+    STEP 2: SET UP PYTHON ENVIRONMENT
+================================================================================
+
+2.1 CREATE A VIRTUAL ENVIRONMENT (RECOMMENDED)
+
+   Navigate to the project directory:
+   
+   cd c:\Users\talak\Desktop\DevAug360\kickstart
+   
+   Create virtual environment:
+   
+   python -m venv venv
+   
+   Activate it:
+   
+   Windows (PowerShell):
+   .\venv\Scripts\Activate.ps1
+   
+   Windows (CMD):
+   .\venv\Scripts\activate.bat
+   
+   macOS/Linux:
+   source venv/bin/activate
+
+2.2 INSTALL PYTHON DEPENDENCIES
+
+   Install all required packages:
+   
+   pip install -r requirements.txt
+   
+   This installs:
+   - streamlit: Web UI framework
+   - chromadb: Vector database for RAG
+   - langchain: LLM orchestration
+   - ollama: Python client for Ollama
+   - gitpython: Git operations
+   - jira: JIRA API client
+   - pytest: Testing framework
+   - python-dotenv: Environment variable management
+   - requests: HTTP library
+   - And more...
+
+2.3 VERIFY INSTALLATION
+
+   Check that key packages are installed:
+   
+   pip list | findstr streamlit
+   pip list | findstr chromadb
+   pip list | findstr ollama
+
+================================================================================
+    STEP 3: CONFIGURE ENVIRONMENT VARIABLES
+================================================================================
+
+3.1 CREATE YOUR .env FILE
+
+   Copy the example environment file:
+   
+   copy .env.example .env
+   
+   (On macOS/Linux: cp .env.example .env)
+
+3.2 CONFIGURE OLLAMA SETTINGS
+
+   Open .env in a text editor and set:
+   
+   # Ollama Configuration
+   OLLAMA_HOST_URL=http://localhost:11434
+   OLLAMA_MODEL=codellama:13b-instruct-q5_K_M
+
+3.3 CONFIGURE JIRA INTEGRATION (OPTIONAL)
+
+   If you want to integrate with JIRA:
+   
+   JIRA_API_TOKEN=your_jira_api_token_here
+   JIRA_SERVER_URL=https://your-company.atlassian.net
+   JIRA_EMAIL=your-email@company.com
+   
+   How to get JIRA API token:
+   1. Log into JIRA
+   2. Go to: https://id.atlassian.com/manage-profile/security/api-tokens
+   3. Click "Create API token"
+   4. Copy the token to .env file
+
+3.4 CONFIGURE GITHUB INTEGRATION (OPTIONAL)
+
+   If you want to create PRs automatically:
+   
+   GITHUB_PAT=your_github_personal_access_token
+   GITHUB_REPO_OWNER=your-username-or-org
+   GITHUB_REPO_NAME=your-repo-name
+   
+   How to get GitHub Personal Access Token:
+   1. Go to: https://github.com/settings/tokens
+   2. Click "Generate new token" → "Generate new token (classic)"
+   3. Select scopes: repo (all), workflow
+   4. Generate and copy the token to .env file
+
+3.5 CONFIGURE PROJECT PATHS
+
+   Set the path to the C# project you want to analyze:
+   
+   TARGET_REPO_PATH=C:\path\to\your\csharp\project
+   
+   Example: TARGET_REPO_PATH=C:\Projects\eShopOnWeb
+
+================================================================================
+    STEP 4: OPTIONAL - SET UP NEO4J FOR STRUCTURAL INDEXING
+================================================================================
+
+Neo4j provides graph-based structural code analysis (advanced feature).
+
+4.1 INSTALL NEO4J DESKTOP
+
+   Download from: https://neo4j.com/download/
+   
+   Or use Docker:
+   
+   docker run -d \
+     --name neo4j \
+     -p 7474:7474 -p 7687:7687 \
+     -e NEO4J_AUTH=neo4j/password123 \
+     neo4j:latest
+
+4.2 CONFIGURE NEO4J IN .env
+
+   NEO4J_URI=bolt://localhost:7687
+   NEO4J_USER=neo4j
+   NEO4J_PASSWORD=password123
+
+================================================================================
+    STEP 5: INITIALIZE THE KNOWLEDGE BASE
+================================================================================
+
+5.1 INDEX YOUR CODEBASE
+
+   Before first use, you need to index your target C# repository:
+   
+   python -m scripts.index_repository
+   
+   This will:
+   - Scan all C# files in TARGET_REPO_PATH
+   - Chunk code using AST-based analysis
+   - Create semantic embeddings in ChromaDB
+   - Build structural graph in Neo4j (if configured)
+   
+   Time: 5-15 minutes for a 400-file project
+
+================================================================================
+    STEP 6: RUN THE APPLICATION
+================================================================================
+
+6.1 START THE STREAMLIT UI
+
+   Run the main application:
+   
+   streamlit run cli.py
+   
+   Expected output:
+   
+   You can now view your Streamlit app in your browser.
+   Local URL: http://localhost:8501
+   Network URL: http://192.168.x.x:8501
+
+6.2 ACCESS THE WEB INTERFACE
+
+   Open your browser and navigate to:
+   
+   http://localhost:8501
+   
+   You should see the DevAug 360 Control Center interface.
+
+6.3 TEST WITH A SIMPLE TICKET
+
+   Try entering a prompt like:
+   
+   "Add email validation to the User class"
+   
+   The system will:
+   1. Decompose the task
+   2. Request your approval (HITL)
+   3. Search codebase for context
+   4. Generate code changes
+   5. Run QA checks
+   6. Create a branch and PR (if configured)
+
+================================================================================
+    STEP 7: DOCKER DEPLOYMENT (OPTIONAL)
+================================================================================
+
+7.1 BUILD DOCKER IMAGE
+
+   Build the containerized version:
+   
+   docker build -t devaug360:latest .
+
+7.2 RUN IN DOCKER
+
+   Run with environment variables:
+   
+   docker run -d \
+     --name devaug360 \
+     -p 8501:8501 \
+     --env-file .env \
+     -v ${PWD}/data:/app/data \
+     devaug360:latest
+
+7.3 ACCESS DOCKERIZED APP
+
+   Navigate to: http://localhost:8501
+
+================================================================================
+    TROUBLESHOOTING
+================================================================================
+
+ISSUE: "Could not connect to Ollama"
+SOLUTION:
+- Verify Ollama is running: ollama list
+- Check the service: curl http://localhost:11434
+- Restart Ollama service
+
+ISSUE: "ModuleNotFoundError"
+SOLUTION:
+- Ensure virtual environment is activated
+- Reinstall dependencies: pip install -r requirements.txt
+
+ISSUE: "Model not found"
+SOLUTION:
+- Pull the model again: ollama pull codellama:13b-instruct-q5_K_M
+- Verify with: ollama list
+
+ISSUE: "ChromaDB errors"
+SOLUTION:
+- Delete the ChromaDB directory: rm -rf chroma_db/
+- Re-run indexing: python -m scripts.index_repository
+
+ISSUE: "Slow code generation"
+SOLUTION:
+- Reduce model size: Use codellama:7b instead of 13b
+- Increase Docker memory allocation (Settings → Resources)
+- Close other applications
+
+ISSUE: "JIRA/GitHub connection failed"
+SOLUTION:
+- Verify API tokens are correct in .env
+- Check network connectivity
+- Validate permissions for tokens
+
+================================================================================
+    TESTING THE SETUP
+================================================================================
+
+Run the test suite to verify everything works:
+
+pytest tests/ -v
+
+Expected: All tests pass
+
+================================================================================
+    NEXT STEPS
+================================================================================
+
+1. Read IMPLEMENTATION_APPROACH.txt for architecture details
+2. Review the sample workflow in README.md
+3. Index your target C# repository
+4. Start with simple prompts and gradually increase complexity
+5. Review generated code carefully (Human-in-the-Loop!)
+
+================================================================================
+    SUPPORT & RESOURCES
+================================================================================
+
+Ollama Documentation: https://ollama.ai/docs
+ChromaDB Docs: https://docs.trychroma.com/
+Streamlit Docs: https://docs.streamlit.io/
+LangChain Docs: https://python.langchain.com/
+
+For project-specific help, see README.md
+
+================================================================================
+    END OF SETUP INSTRUCTIONS
+================================================================================

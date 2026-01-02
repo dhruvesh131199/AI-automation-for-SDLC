@@ -1,0 +1,181 @@
+Build an AI-assisted development platform that turns natural-language intents into
+production-ready code—complete with tests, docs, and Git workflow—by combining
+code-aware retrieval, structured generation, and automated validation. The system
+preserves team conventions via semantic code search over the existing repo, enforces
+reliability with static analysis, linters, test synthesis, and containerized checks, and ships
+via a semi-automated pipeline that opens branches/Pull Requests(PR) with traceable
+diffs and rollback. Developers stay in control through an interactive UI with manual
+overrides, deterministic regeneration, and guardrails for security and performance,
+enabling rapid feature delivery from idea → reviewed PR in minutes without sacrificing
+quality.
+1. Core Deliverables
+ Code Generation: Convert natural language tasks (“create an email validator
+with regex”) into complete code modules.
+ Code Enhancement: Improve existing code (error handling, refactoring,
+adding features).
+ Test Generation: Automated unit/integration test creation with edge cases.
+ API/Feature Development: Generate full CRUD-Create Read, Update and
+Delete APIs with validation, docs, and test suites.
+ Validation Pipeline: Static analysis, linting, security scans, and runtime checks.
+ GitOps Integration: Automatic branch creation, PR submission, and CI/CD
+triggers.
+ Interactive UI: Prompt interface with regeneration, manual review, and override.
+
+2. Technical Expectations
+ Use an LLM: Primary model for code generation (OpenAI, Anthropic, or local
+code models like CodeLlama).
+ Integrate RAG: Index existing repo code for semantic code search, preserving
+patterns and conventions.
+ Build Validation Layer: Static analyzers (pylint, ESLint, SonarQube), security
+scans (Bandit, dependency checkers).
+ Automate Testing: Generate tests + run in containers (Pytest, JUnit, Jest).
+
+Internal
+
+ Orchestration (LangGraph): Manage multi-step flow: Input  Retrieval 
+CodeGen  Validation  GitOps  UI.
+ Agentic Layer: Controlled tools for “create branch”, “open PR”, “run CI/CD
+pipeline”.
+ Governance: Ensure generated code meets style guides, coverage thresholds,
+and can be rolled back.
+3. How to Prepare Data
+ You should prepare synthetic but realistic source code repos and dev
+workflow data:
+ Sample Projects: Starter apps in Python, Java, .NET, Node (to test multi-
+language support).
+ Coding Conventions: Style guides, linters, and patterns to preserve.
+ Test Suites: Example tests with naming conventions, mocks, and CI configs.
+ Repo History: Fake commit logs/branches for context.
+ Prompts &amp; Expected Outputs: e.g.
+o Input: “create an email validator with regex” → Output: function + unit
+test + branch.
+o Input: “generate tests for auth module” → Output: edge-case test
+suite.Business/Use Case Focus
+
+4. Architecture Roles (LLM, RAG, Agent, LangGraph)
+
+o LLM → Generates and enhances code, tests, and docs.
+o RAG → Searches existing codebase for conventions, libraries, and
+patterns.
+o Agentic AI → Executes Git commands, opens PRs, runs CI/CD.
+o LangGraph → Orchestrates pipeline: Prompt → Retrieval → CodeGen
+→ Validation → Testing → Git Integration → Review.
+
+5. Engineering
+
+o Code Quality Metrics: Test coverage %, linting scores, security scan
+results.
+o Safety: Sandboxed environments for executing generated code.
+o Versioning: Keep generated code in branches with diffs against
+mainline.
+o Observability: Track latency per generation, validation pass/fail rates,
+token usage.
+6. Concrete Metrics
+
+o Code Accuracy: % of generated code that compiles and passes tests
+on first try.
+o Test Coverage: ≥80% coverage for generated tests.
+o Integration Success: % of auto-generated PRs that pass CI/CD
+without manual fixes.
+
+Internal
+
+o Turnaround Time: Idea → PR in minutes (&lt;10 mins target).
+o Developer Override Rate: Measure how often humans must
+regenerate/modify outputs.
+
+
+More details: 
+END TO END SOFTWARE DEVELOPMENT WORKFLOW
+Automatic Context Retrieval
+Third party integration (GitHub, Jira etc.)Integration
+Multi File Code Generation
+Development and QA
+
+MULTI TASK AI AGENT: 
+Ticket decomposition to small, manageable sub tasks.
+Hybrid RAG (sematic and structural code analysis)
+Dedicated workflow/agent per task type (refactor, generate, test etc.)
+
+HUMAN IN THE LOOP (GUARDRAILS)
+Developer in complete control
+Mandatory “Approval Gates”
+Ensures safety, accuracy and trust
+
+Augment, Don't Replace, the Developer
+Developer Augmentation
+Pair Programmer
+
+-Deployment
+Testing
+Write Test Cases
+Create Test Cases
+
+-Development
+Code Refactoring
+Code Generation
+Bug Fixes
+
+-Planning
+Ideation
+Intent
+Prompt engineering
+
+-Requirement Analysis
+Scope breakdown
+Prioritization
+Feasibility Analysis
+design
+
+
+
+
+Technology Stack:
+
+L Large Language Model
+Local
+codellama:13b-instruct-q5_K_M
+
+Indexing 
+Chroma DB – Semantic Indexing
+Neo4J – Structural Indexing
+
+Code Chunking
+AST based Roslyn for structural chunking.
+langchain-text-splitters: By class, then by method.
+
+UI/UX: Steamlit
+
+Containerization: Docker
+
+Integration: Jira, Github
+
+Sample Project Referenced
+Language:  C#, ASP.NET
+URL: https://github.com/NimblePros/eShopOnWeb
+400+ Source Code Files
+60+ Test Files
+
+SCRUM-4: Add Tax calculation to existing Order.
+
+Demonstrates
+Adding new functionality
+Updating existing functionality
+Modifying multiple dependent files
+Human in the Loop
+QA verification
+Integration with Jira and Git
+
+
+
+Future Enhancements
+Task Decomposition
+Feedback loop instead of one prompt response.
+Specialized Modules and allocation of subtasks to these modules
+Dev Module
+QA Module
+Chat Module
+Diff Module
+Multi LLM Approach
+Local for Code Changes (privacy)
+Global for Planning and task decomposition

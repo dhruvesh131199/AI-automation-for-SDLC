@@ -1,0 +1,58 @@
+# Core Framework
+python-dotenv>=1.0.0
+streamlit>=1.28.0
+
+# LLM and AI
+ollama>=0.1.0
+openai
+langchain>=0.1.0
+langchain-community>=0.0.10
+langchain-text-splitters>=0.0.1
+
+# RAG - Vector Database
+chromadb
+sentence_transformers
+
+# RAG - Graph Database (optional)
+neo4j>=5.14.0
+
+# Git Operations
+gitpython>=3.1.40
+
+# Third-Party Integrations
+jira>=3.5.0
+PyGithub>=2.1.1
+
+# HTTP and API
+requests>=2.31.0
+aiohttp>=3.9.0
+
+# Testing
+pytest>=7.4.3
+pytest-asyncio>=0.21.1
+pytest-cov>=4.1.0
+
+# Docker Integration
+docker>=6.1.3
+
+# Code Analysis
+tree-sitter
+tree_sitter_c_sharp
+
+# Data Processing
+pydantic>=2.5.0
+pyyaml>=6.0.1
+
+# Utilities
+tqdm>=4.66.1
+colorama>=0.4.6
+rich>=13.7.0
+
+# Security (optional)
+bandit>=1.7.5
+
+# Code Quality (optional)
+radon>=6.0.1
+
+
+orchestrator
